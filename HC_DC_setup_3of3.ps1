@@ -9,12 +9,12 @@ Get-NetIpConfiguration
 Install-WindowsFeature AD-Domain-Services –IncludeManagementTools
 
 # Promote the VM to a DC
-Install-ADDSForest -DomainName "hotcorner.lab.com" -DomainNetbiosName "LAB" -InstallDns -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password")
+Install-ADDSForest -DomainName "hotcorner.local" -DomainNetbiosName "Hot Corner" -InstallDns -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password")
 # At the DSRM prompt, enter a secure password
 # The VM will reboot on its own
 
 # Point the DNS at the DC itself
-Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.50.10
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.50.2
 
 # Add a DNS forwarder
 Add-DnsServerForwarder -IPAddress 1.1.1.1 
