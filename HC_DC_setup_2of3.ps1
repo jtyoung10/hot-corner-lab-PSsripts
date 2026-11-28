@@ -3,7 +3,7 @@
 # Prior to proceeding, Windows Server must be installed on the DC
 
 # Set the static IP and the default gateway on the DC
-New-NetIPAddress -IPAddress 192.168.50.10 -PrefixLength 24 -DefaultGateway 192.168.50.1 -InterfaceAlias "Ethernet"
+New-NetIPAddress -IPAddress 192.168.50.2 -PrefixLength 24 -DefaultGateway 192.168.50.1 -InterfaceAlias "Ethernet"
 
 # Set the DNS
 Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1
