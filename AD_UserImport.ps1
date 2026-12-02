@@ -1,8 +1,8 @@
 ﻿Import-Module ActiveDirectory
 
 $csvPath   = "C:\Users\Administrator\Downloads\Hot Corner users.csv"
-$domain    = "hotcorner.lab.com"
-$baseOU    = "OU=Locations,DC=hotcorner,DC=lab,DC=com" 
+$domain    = "hotcorner.local"
+$baseOU    = "OU=Locations,DC=hotcorner,DC=local" 
 
 $users = Import-Csv -Path $csvPath
 
@@ -13,7 +13,7 @@ foreach ($u in $users) {
         continue
     }
 
-$securePwd = ConvertTo-SecureString $u.initial_password -AsPlainText -Force    
+$securePwd = ConvertTo-SecureString $u.password -AsPlainText -Force    
 
     $params = @{
         Name                  = "$($u.first_name) $($u.last_name)"
